@@ -62,7 +62,7 @@
                                 <td>
                                     <span t-field="schedule.start_time"/>
                                     -
-                                    <span t-field="schedule.end_time"/>
+<!--                                    <span t-field="schedule.end_time"/>-->
                                 </td>
                             </tr>
 
