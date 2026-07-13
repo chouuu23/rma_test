@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+    Kanban View for the Disease model.
+
+    Purpose:
+    Displays diseases as cards instead of rows.
+-->
+<record id="view_disease_kanban" model="ir.ui.view">
+
+    <field name="name">hospital.disease.kanban</field>
+    <field name="model">hospital.disease</field>
+
+    <field name="arch" type="xml">
+        <kanban class="o_kanban_mobile">
+
+            <templates>
+
+                <t t-name="kanban-box">
+
+    <div class="oe_kanban_global_click oe_kanban_card p-4 hospital_disease_card">
+
+        <!-- Disease Name -->
+        <div class="fw-bold fs-3 text-primary">
+            <field name="name"/>
+        </div>
+
+        <!-- Subtitle -->
+        <div class="text-muted mt-1">
+            Common Hospital Disease
+        </div>
+
+        <hr class="my-3"/>
+
+        <!-- Patient Count -->
+        <div class="d-flex justify-content-between align-items-center">
+
+            <span class="text-muted">
+                👥 Patients
+            </span>
+
+            <span class="fw-bold text-danger fs-4">
+                <field name="patient_count"/>
+            </span>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-3 text-primary fw-bold">
+            View Details →
+        </div>
+
+    </div>
+
+</t>
+
+            </templates>
+
+        </kanban>
+    </field>
+
+</record>
+
+
+    <!--
+        Tree View for the Disease model.
+
+        Purpose:
+        Displays all disease records in a list format.
+        This view is shown first when users open the Disease menu,
+        allowing them to quickly browse available diseases.
+    -->
+    <record id="view_disease_tree" model="ir.ui.view">
+
+        <!-- Internal name of the tree view -->
+        <field name="name">hospital.disease.tree</field>
+
+        <!-- Specifies that this view belongs to the hospital.disease model -->
+        <field name="model">hospital.disease</field>
+
+        <!-- XML definition of the user interface -->
+        <field name="arch" type="xml">
+            <tree>
+
+                <!-- Display the disease name in the list -->
+                <field name="name"/>
+
+            </tree>
+        </field>
+    </record>
+
+    <!--
+        Form View for the Disease model.
+
+        Purpose:
+        Allows users to create a new disease record
+        or edit the details of an existing disease.
+    -->
+    <record id="view_disease_form" model="ir.ui.view">
+
+        <!-- Internal name of the form view -->
+        <field name="name">hospital.disease.form</field>
+
+        <!-- Specifies that this form is used for the hospital.disease model -->
+        <field name="model">hospital.disease</field>
+
+        <!-- XML definition of the form layout -->
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="patient_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!--
+        Window Action for the Disease module.
+
+        Purpose:
+        Defines the action executed when users select
+        the Disease menu. It opens the Disease model
+        using the Tree view first, with the Form view
+        available for creating or editing records.
+    -->
+    <record id="action_hospital_disease" model="ir.actions.act_window">
+
+        <!-- Title displayed at the top of the window -->
+        <field name="name">Diseases</field>
+
+        <!-- Model managed by this action -->
+        <field name="res_model">hospital.disease</field>
+
+        <!-- Display the list view first, then the form view -->
+        <field name="view_mode">kanban,tree,form</field>
+
+    </record>
+
+</odoo>

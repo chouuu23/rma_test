@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_school_root"
+        name="School"
+        web_icon="om_school,static/description/school.png"
+        groups="om_school.group_school_manager,om_school.group_school_teacher,om_school.group_school_student"/>
+
+    <menuitem
+        id="menu_student_root"
+        name="Students"
+        parent="menu_school_root"
+        action="action_school_students"/>
+
+    <menuitem
+        id="menu_teacher_root"
+        name="Teachers"
+        parent="menu_school_root"
+        action="action_school_teachers"/>
+
+    <menuitem
+        id="menu_subject_root"
+        name="Subjects"
+        parent="menu_school_root"
+        action="action_school_subjects"/>
+
+    <menuitem
+        id="menu_school_attendance"
+        name="Attendance"
+        parent="menu_school_root"
+        action="action_school_attendance"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_class_root"
+        name="Classes"
+        parent="menu_school_root"
+        action="action_school_classes"
+        sequence="25"/>
+
+    <menuitem
+        id="menu_schedule_root"
+        name="Schedule"
+        parent="menu_school_root"
+        action="action_school_schedule"
+        sequence="50"/>
+
+</odoo>

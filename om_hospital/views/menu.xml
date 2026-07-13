@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root Menu -->
+    <menuitem
+        id="menu_hospital_root"
+        name="HMS"
+        sequence="1"
+        web_icon="om_hospital,static/description/icon.png"/>
+
+    <!-- Front Desk -->
+    <menuitem
+        id="menu_frontdesk"
+        name="FrontDesk"
+        parent="menu_hospital_root"
+        sequence="1"/>
+
+    <!-- Patients -->
+    <menuitem
+        id="menu_patients"
+        name="Patients"
+        parent="menu_frontdesk"
+        action="action_hospital_patients"
+        sequence="1"/>
+
+    <!-- Doctors -->
+    <menuitem
+        id="menu_doctors"
+        name="Doctors"
+        parent="menu_frontdesk"
+        action="action_hospital_doctors"
+        sequence="2"/>
+
+
+    <!-- Diseases -->
+    <menuitem
+        id="menu_diseases"
+        name="Diseases"
+        parent="menu_frontdesk"
+        action="action_hospital_disease"
+        sequence="3"/>
+
+<menuitem
+    id="menu_patient_report"
+    name="Patient Report"
+    parent="menu_frontdesk"
+    action="action_patient_report_sql"
+    sequence="40"/>
+<menuitem
+    id="menu_export_patient_report"
+    name="Export Excel"
+    parent="menu_frontdesk"
+    action="action_patient_report_xlsx"
+    sequence="41"/>
+
+
+    <menuitem
+        id="menu_appointments"
+        name="Appointments"
+        parent="menu_hospital_root"
+        action="action_hos_appointment"
+        sequence="50"/>
+
+</odoo>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Kanban View for the Patient model.
+
+        Purpose:
+        Displays patient records as cards, making it easier
+        to quickly view essential information such as the
+        patient's name, age, and gender.
+    -->
+    <record id="view_patient_kanban" model="ir.ui.view">
+
+        <!-- Internal name of the Kanban view -->
+        <field name="name">hospital.patient.kanban</field>
+
+        <!-- Specifies that this view belongs to the hospital.patient model -->
+        <field name="model">hospital.patient</field>
+
+        <!-- XML definition of the Kanban layout -->
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+
+                <!-- Fields loaded into the Kanban view -->
+                <field name="id"/>
+                <field name="name"/>
+                <field name="gender"/>
+                <field name="state"/>
+                <field name="age"/>
+                <field name="note"/>
+
+                <templates>
+
+                    <!-- Template used to render each patient card -->
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <ul>
+
+                                    <!-- Patient name -->
+                                    <li class="patient-name">
+                                        <field name="name"/>
+                                    </li>
+
+                                    <!-- Patient age -->
+                                    <li>
+                                        <field name="age"/>
+                                    </li>
+
+                                    <!-- Patient gender -->
+                                    <li>
+                                        <field name="gender"/>
+                                    </li>
+
+                                    <li>
+                                        <strong>State:</strong>
+                                        <field name="state"/>
+                                    </li>
+
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+
+    <!--
+        Tree View for the Patient model.
+
+        Purpose:
+        Displays all patient records in a table format,
+        allowing users to browse and compare patient
+        information efficiently.
+    -->
+    <record id="view_hospital_patient_tree" model="ir.ui.view">
+
+        <!-- Internal name of the tree view -->
+        <field name="name">hospital.patient.tree</field>
+
+        <!-- Model associated with this view -->
+        <field name="model">hospital.patient</field>
+
+        <field name="arch" type="xml">
+            <tree>
+
+                <!-- Patient's full name -->
+                <field name="name"/>
+
+                <!-- Patient's age -->
+                <field name="age"/>
+
+                <!-- Current patient status -->
+                <field name="state"/>
+                <field name="status"/>
+
+                <!-- Patient gender -->
+                <field name="gender"/>
+
+                <!-- Doctor assigned to the patient -->
+                <field name="doctor_id"/>
+
+            </tree>
+        </field>
+    </record>
+
+
+    <!--
+        Form View for the Patient model.
+
+        Purpose:
+        Allows users to create, update, and view
+        detailed patient information.
+    -->
+    <record id="view_hospital_patient_form" model="ir.ui.view">
+
+        <!-- Internal name of the form view -->
+        <field name="name">hospital.patient.form</field>
+
+        <!-- Model associated with this form -->
+        <field name="model">hospital.patient</field>
+
+        <field name="arch" type="xml">
+            <form>
+
+    <header>
+
+        <button
+            name="action_print_report"
+            string="Print Report"
+            type="object"
+            class="btn-primary"/>
+
+        <button
+            name="action_confirm"
+            string="Confirm"
+            type="object"
+            invisible="state != 'draft'"/>
+
+        <button
+            name="action_done"
+            string="Done"
+            type="object"
+            invisible="state != 'confirm'"/>
+
+        <button
+            name="action_cancel"
+            string="Cancel"
+            type="object"
+            invisible="state == 'done' or state == 'cancel'"/>
+
+        <button
+            name="action_draft"
+            string="Reset to Draft"
+            type="object"
+            invisible="state != 'done'"/>
+
+        <field
+            name="state"
+            widget="statusbar"
+            statusbar_visible="draft,confirm,done"/>
+
+    </header>
+
+    <sheet>
+
+        <group>
+
+            <group>
+
+                <field name="name"
+                    readonly="state == 'done'"/>
+
+                <field name="age"
+                    readonly="state == 'done'"/>
+
+                <field name="email"
+                    readonly="state == 'done'"/>
+
+                <field name="status" readonly="1"/>
+                <field name="doctor_id"
+                       required="state == 'confirm'"
+                        readonly="state == 'done'"/>
+
+            </group>
+
+            <group>
+
+                <field name="gender"
+                        readonly="state == 'done'"/>
+                <field name="disease_ids"
+                       widget="many2many_tags"
+                        readonly="state == 'done'"/>
+                <field name="note"
+                        readonly="state == 'done'"/>
+
+            </group>
+
+        </group>
+
+    </sheet>
+
+</form>
+        </field>
+    </record>
+
+
+    <!--
+        Search View for the Patient model.
+
+        Purpose:
+        Enables users to search patient records and
+        group them using predefined filters.
+    -->
+    <record id="patient_search" model="ir.ui.view">
+
+        <!-- Internal name of the search view -->
+        <field name="name">hospital.patient.search</field>
+
+        <!-- Model associated with this search view -->
+        <field name="model">hospital.patient</field>
+
+        <field name="arch" type="xml">
+            <search string="Patients">
+
+                <!-- Search by patient name -->
+                <field name="name"/>
+
+                <!-- Search by patient notes -->
+                <field name="note"/>
+
+                <separator/>
+
+                <!-- Grouping options -->
+                <group expand="1" string="Group By">
+
+                    <!-- Group patients by gender -->
+                    <filter
+                        string="Gender"
+                        name="gender"
+                        context="{'group_by': 'gender'}"/>
+
+                    <!-- Group patients by age -->
+                    <filter
+                        string="Age"
+                        name="age"
+                        context="{'group_by': 'age'}"/>
+
+                </group>
+
+            </search>
+        </field>
+    </record>
+
+
+    <!--
+        Window Action for the Patient module.
+
+        Purpose:
+        Opens the Patient management screen and provides
+        access to the Tree, Form, and Kanban views.
+    -->
+    <record id="action_hospital_patients" model="ir.actions.act_window">
+
+        <!-- Title displayed in the window -->
+        <field name="name">Patients</field>
+
+        <!-- Model managed by this action -->
+        <field name="res_model">hospital.patient</field>
+
+        <!-- Available view modes -->
+        <field name="view_mode">tree,form,kanban</field>
+
+    </record>
+
+</odoo>

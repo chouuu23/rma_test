@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_patient_report_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.report.tree</field>
+        <field name="model">hospital.patient.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="patient_name"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="doctor_name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_patient_report_sql" model="ir.actions.act_window">
+        <field name="name">Patient Report</field>
+        <field name="res_model">hospital.patient.report</field>
+        <field name="view_mode">tree,pivot,graph</field>
+    </record>
+
+        <!-- Pivot View -->
+    <record id="view_patient_report_pivot" model="ir.ui.view">
+        <field name="name">hospital.patient.report.pivot</field>
+        <field name="model">hospital.patient.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Patient Analysis">
+
+                <field name="doctor_name" type="row"/>
+
+                <field name="gender" type="col"/>
+
+                <field name="age" type="measure"/>
+
+            </pivot>
+        </field>
+    </record>
+
+
+        <!-- Graph View -->
+    <record id="view_patient_report_graph" model="ir.ui.view">
+        <field name="name">hospital.patient.report.graph</field>
+        <field name="model">hospital.patient.report</field>
+        <field name="arch" type="xml">
+            <graph string="Patient Report" type="bar">
+
+                <field name="doctor_name"/>
+
+                <field name="age" type="measure"/>
+
+            </graph>
+        </field>
+    </record>
+
+
+</odoo>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="patient_report_template">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="o">
+
+                <t t-call="web.external_layout">
+
+
+                    <div class="page">
+
+                        <div style="text-align:center; margin-bottom:25px;">
+                            <h1 style="color:#1E3A8A; margin-bottom:5px;">
+                                Hospital Management System
+                            </h1>
+
+                            <h3 style="color:#2563EB;">
+                                Patient Report
+                            </h3>
+                        </div>
+
+                        <table style="
+                            width:100%;
+                            margin-bottom:20px;
+                            font-size:13px;
+                            color:#555;
+                            border:none;
+                            border-collapse:collapse;
+                        ">
+                            <tr>
+                                <td style="border:none;padding:6px 0;">
+                                    <strong>Report Date:</strong>
+                                    <span t-esc="context_timestamp(o.create_date).strftime('%d %B %Y %I:%M %p')"/>
+                                </td>
+
+                                <td style="border:none;padding:6px 0;text-align:right;">
+                                    <strong>Printed By:</strong>
+                                    <span t-esc="user.name"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <hr style="border:none;border-top:1px solid #DDD;margin-bottom:20px;"/>
+
+                        <div style="border-bottom:2px solid #2563EB;
+                                                    margin-bottom:10px;
+                                                    padding-bottom:5px;">
+
+                                        <strong style="font-size:18px;color:#2563EB;">
+                                             Patient Information
+                                        </strong>
+
+                                    </div>
+
+                        <table style="width:100%;">
+
+                            <tr>
+                                <td style="width:25%;"><strong>Name</strong></td>
+                                <td><t t-esc="o.name"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Age</strong></td>
+                                <td><t t-esc="o.age"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Gender</strong></td>
+                                <td><t t-esc="o.gender"/></td>
+                            </tr>
+
+                            <tr>
+                                <td><strong>Email</strong></td>
+                                <td><t t-esc="o.email"/></td>
+                            </tr>
+
+                        </table>
+
+                        <div style="margin-top:25px;
+                                    border-bottom:2px solid #2563EB;
+                                    margin-bottom:10px;
+                                    padding-bottom:5px;">
+
+                        <strong style="font-size:18px;color:#2563EB;">
+                             Medical Information
+                        </strong>
+
+            </div>
+
+            <table style="width:100%;">
+
+                <tr>
+                    <td style="width:25%;"><strong>Doctor</strong></td>
+                    <td><t t-esc="o.doctor_id.name"/></td>
+                </tr>
+
+                <tr>
+                    <td><strong>Status</strong></td>
+                    <td><t t-esc="o.status"/></td>
+                </tr>
+
+            </table>
+
+                        <div style="margin-top:25px;
+                                    border-bottom:2px solid #2563EB;
+                                    margin-bottom:10px;
+                                    padding-bottom:5px;">
+
+            <strong style="font-size:18px;color:#2563EB;">
+                 Notes
+            </strong>
+
+</div>
+
+<div style="
+        border:1px solid #DDD;
+        padding:12px;
+        border-radius:8px;
+        background:#F8FAFC;
+">
+
+    <t t-esc="o.note"/>
+
+</div>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

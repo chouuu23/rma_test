@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Record Rule for Hospital Users.
+
+        Purpose:
+        Hospital Users can only view the patient records
+        that they created themselves.
+    -->
+    <record id="rule_hospital_patient_user" model="ir.rule">
+
+        <!-- Name of the record rule -->
+        <field name="name">Hospital User - Own Patients</field>
+
+        <!-- Model this rule applies to -->
+        <field name="model_id" ref="model_hospital_patient"/>
+
+        <!-- Apply only to Hospital User group -->
+        <field name="groups" eval="[(4, ref('om_hospital.group_hospital_user'))]"/>
+
+        <!-- Only show records created by the current user -->
+        <field name="domain_force">
+            [('create_uid', '=', user.id)]
+        </field>
+
+    </record>
+
+</odoo>

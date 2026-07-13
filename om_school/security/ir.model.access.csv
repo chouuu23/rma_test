@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_student_manager,Student Manager,model_school_student,om_school.group_school_manager,1,1,1,1
+access_student_teacher,Student Teacher,model_school_student,om_school.group_school_teacher,1,0,0,0
+access_student_student,Student Student,model_school_student,om_school.group_school_student,1,0,0,0
+
+access_teacher_manager,Teacher Manager,model_school_teacher,om_school.group_school_manager,1,1,1,1
+access_teacher_teacher,Teacher Teacher,model_school_teacher,om_school.group_school_teacher,1,0,0,0
+
+access_subject_manager,Subject Manager,model_school_subject,om_school.group_school_manager,1,1,1,1
+access_subject_teacher,Subject Teacher,model_school_subject,om_school.group_school_teacher,1,0,0,0
+access_subject_student,Subject Student,model_school_subject,om_school.group_school_student,1,0,0,0
+
+access_class_manager,Class Manager,model_school_class,om_school.group_school_manager,1,1,1,1
+access_class_teacher,Class Teacher,model_school_class,om_school.group_school_teacher,1,0,0,0
+access_class_student,Class Student,model_school_class,om_school.group_school_student,1,0,0,0
+
+access_attendance_manager,Attendance Manager,model_school_attendance,om_school.group_school_manager,1,1,1,1
+access_attendance_teacher,Attendance Teacher,model_school_attendance,om_school.group_school_teacher,1,1,1,0
+
+access_school_schedule,school.schedule,model_school_schedule,base.group_user,1,1,1,1

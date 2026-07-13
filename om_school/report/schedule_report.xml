@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_schedule_report" model="ir.actions.report">
+        <field name="name">Schedule Report</field>
+        <field name="model">school.schedule</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">om_school.schedule_report_template</field>
+        <field name="report_file">om_school.schedule_report_template</field>
+        <field name="binding_model_id" ref="model_school_schedule"/>
+        <field name="binding_type">report</field>
+    </record>
+
+</odoo>

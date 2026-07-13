@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Module Category -->
+    <record id="module_category_school" model="ir.module.category">
+        <field name="name">School Management</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- School Manager -->
+    <record id="group_school_manager" model="res.groups">
+        <field name="name">School Manager</field>
+        <field name="category_id" ref="om_school.module_category_school"/>
+    </record>
+
+    <!-- Teacher -->
+    <record id="group_school_teacher" model="res.groups">
+        <field name="name">Teacher</field>
+        <field name="category_id" ref="om_school.module_category_school"/>
+    </record>
+
+    <!-- Student -->
+    <record id="group_school_student" model="res.groups">
+        <field name="name">Student</field>
+        <field name="category_id" ref="om_school.module_category_school"/>
+    </record>
+
+</odoo>

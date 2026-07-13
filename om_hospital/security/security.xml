@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Module Category -->
+    <record id="module_category_hospital" model="ir.module.category">
+        <field name="name">Hospital Management</field>
+        <field name="description">Hospital Management System</field>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Hospital User Group -->
+    <record id="group_hospital_user" model="res.groups">
+        <field name="name">Hospital User</field>
+        <field name="category_id" ref="module_category_hospital"/>
+    </record>
+
+    <!-- Hospital Manager Group -->
+    <record id="group_hospital_manager" model="res.groups">
+        <field name="name">Hospital Manager</field>
+        <field name="category_id" ref="module_category_hospital"/>
+        <field name="implied_ids" eval="[(4, ref('om_hospital.group_hospital_user'))]"/>
+    </record>
+
+</odoo>
