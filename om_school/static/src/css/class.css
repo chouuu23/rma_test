@@ -1,0 +1,102 @@
+/* =========================================================
+   Class Kanban Card Theme
+   ========================================================= */
+
+.o_class_kanban {
+    background: #f7f8fb;
+    padding: 8px;
+}
+
+.o_class_kanban .class-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 4px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.o_class_kanban .class-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(16, 24, 40, 0.08);
+}
+
+.o_class_kanban .class-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.o_class_kanban .class-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.o_class_kanban .class-bachelor-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: #eaf0ff;
+    color: #4f7cff;
+    border-radius: 20px;
+    padding: 3px 10px;
+    white-space: nowrap;
+}
+
+.o_class_kanban .class-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.o_class_kanban .class-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.o_class_kanban .class-row i {
+    width: 14px;
+    color: #9aa3b5;
+}
+
+.o_class_kanban .class-capacity {
+    border-top: 1px solid #eef0f5;
+    padding-top: 10px;
+}
+
+.o_class_kanban .class-capacity-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #6b7280;
+    margin-bottom: 6px;
+}
+
+.o_class_kanban .class-seats-left {
+    font-weight: 600;
+    color: #16a34a;
+}
+
+.o_class_kanban .class-capacity-bar {
+    width: 100%;
+    height: 6px;
+    background: #eef0f5;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.o_class_kanban .class-capacity-fill {
+    height: 100%;
+    background: #4f7cff;
+    border-radius: 6px;
+    transition: width 0.2s ease;
+}

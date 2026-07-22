@@ -5,6 +5,7 @@ class SchoolAttendance(models.Model):
     _name = "school.attendance"
     _description = "Student Attendance"
     _rec_name = "student_id"
+    _order = "date desc, student_id"
 
     student_id = fields.Many2one(
         "school.student",
@@ -35,3 +36,18 @@ class SchoolAttendance(models.Model):
     ], default='present')
 
     remark = fields.Text(string="Remark")
+
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('submitted', 'Submitted'),
+        ('approved', 'Approved'),
+    ], string="State", default='draft', tracking=True)
+
+    def action_submit(self):
+        self.write({'state': 'submitted'})
+
+    def action_approve(self):
+        self.write({'state': 'approved'})
+
+    def action_reset(self):
+        self.write({'state': 'draft'})

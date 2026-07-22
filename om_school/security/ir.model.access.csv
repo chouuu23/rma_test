@@ -19,3 +19,26 @@ access_attendance_manager,Attendance Manager,model_school_attendance,om_school.g
 access_attendance_teacher,Attendance Teacher,model_school_attendance,om_school.group_school_teacher,1,1,1,0
 
 access_school_schedule,school.schedule,model_school_schedule,base.group_user,1,1,1,1
+
+access_school_fee,school.fee,model_school_fee,base.group_user,1,1,1,1
+
+access_dashboard_manager,Dashboard Manager,model_school_dashboard,om_school.group_school_manager,1,1,1,1
+access_dashboard_teacher,Dashboard Teacher,model_school_dashboard,om_school.group_school_teacher,1,0,0,0
+access_dashboard_student,Dashboard Student,model_school_dashboard,om_school.group_school_student,1,0,0,0
+
+access_major_manager,Major Manager,model_school_major,om_school.group_school_manager,1,1,1,1
+access_major_teacher,Major Teacher,model_school_major,om_school.group_school_teacher,1,0,0,0
+access_major_student,Major Student,model_school_major,om_school.group_school_student,1,0,0,0
+
+access_school_supplier_user,school.supplier.user,model_school_supplier,base.group_user,1,1,1,1
+access_school_purchase_order_user,school.purchase.order.user,model_school_purchase_order,base.group_user,1,1,1,1
+access_school_book_user,school.book.user,model_school_book,base.group_user,1,1,1,1
+access_school_purchase_order_line,school.purchase.order.line,model_school_purchase_order_line,base.group_user,1,1,1,1
+
+access_school_book_receipt,school.book.receipt,model_school_book_receipt,base.group_user,1,1,1,1
+access_school_book_receipt_line,school.book.receipt.line,model_school_book_receipt_line,base.group_user,1,1,1,1
+
+access_school_vendor_bill,school.vendor.bill,model_school_vendor_bill,base.group_user,1,1,1,1
+access_school_vendor_bill_line,school.vendor.bill.line,model_school_vendor_bill_line,base.group_user,1,1,1,1
+
+access_school_fee_type_user,school.fee.type.user,model_school_fee_type,base.group_user,1,1,1,1

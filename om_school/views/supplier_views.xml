@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_school_supplier_list" model="ir.ui.view">
+        <field name="name">school.supplier.list</field>
+        <field name="model">school.supplier</field>
+        <field name="arch" type="xml">
+            <list string="Suppliers">
+                <field name="name"/>
+                <field name="company"/>
+                <field name="contact_person"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_school_supplier_form" model="ir.ui.view">
+        <field name="name">school.supplier.form</field>
+        <field name="model">school.supplier</field>
+        <field name="arch" type="xml">
+            <form string="Supplier">
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="company"/>
+                            <field name="contact_person"/>
+                        </group>
+
+                        <group>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <field name="address"/>
+                    </group>
+
+                    <group>
+                        <field name="notes"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_school_supplier_search" model="ir.ui.view">
+        <field name="name">school.supplier.search</field>
+        <field name="model">school.supplier</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company"/>
+                <field name="contact_person"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_school_supplier" model="ir.actions.act_window">
+        <field name="name">Suppliers</field>
+        <field name="res_model">school.supplier</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

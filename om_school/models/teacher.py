@@ -22,7 +22,10 @@ class SchoolTeacher(models.Model):
 
     address = fields.Text(string="Address")
 
-    specialization = fields.Char(string="Specialization")
+    specialization = fields.Many2one(
+        "school.subject",
+        string="Specialization",
+    )
 
     salary = fields.Float(string="Salary")
 

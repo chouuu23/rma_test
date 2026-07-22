@@ -1,0 +1,107 @@
+/* =========================================================
+   Class Schedule - Kanban Card Theme
+   ========================================================= */
+
+.o_schedule_kanban {
+    --day-monday: #4f7cff;
+    --day-tuesday: #8b5cf6;
+    --day-wednesday: #0d9488;
+    --day-thursday: #f59e0b;
+    --day-friday: #16a34a;
+    --day-saturday: #ef4444;
+    --day-sunday: #9ca3af;
+
+    background: #f7f8fb;
+    padding: 8px;
+}
+
+.o_schedule_kanban .schedule-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 4px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    border-left: 4px solid var(--day-monday);
+}
+
+.o_schedule_kanban .schedule-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(16, 24, 40, 0.08);
+}
+
+.o_schedule_kanban .schedule-card.day-monday    { border-left-color: var(--day-monday); }
+.o_schedule_kanban .schedule-card.day-tuesday   { border-left-color: var(--day-tuesday); }
+.o_schedule_kanban .schedule-card.day-wednesday { border-left-color: var(--day-wednesday); }
+.o_schedule_kanban .schedule-card.day-thursday  { border-left-color: var(--day-thursday); }
+.o_schedule_kanban .schedule-card.day-friday    { border-left-color: var(--day-friday); }
+.o_schedule_kanban .schedule-card.day-saturday  { border-left-color: var(--day-saturday); }
+.o_schedule_kanban .schedule-card.day-sunday    { border-left-color: var(--day-sunday); }
+
+.o_schedule_kanban .schedule-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.o_schedule_kanban .schedule-subject {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.o_schedule_kanban .schedule-day-badge {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #f0f2fa;
+    color: #4f5b76;
+    border-radius: 20px;
+    padding: 3px 10px;
+    white-space: nowrap;
+}
+
+.o_schedule_kanban .schedule-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.o_schedule_kanban .schedule-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #4b5563;
+}
+
+.o_schedule_kanban .schedule-row i {
+    width: 14px;
+    color: #9aa3b5;
+}
+
+.o_schedule_kanban .schedule-card-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    border-top: 1px solid #eef0f5;
+    padding-top: 10px;
+}
+
+.o_schedule_kanban .schedule-card-footer i {
+    color: #9aa3b5;
+    margin-right: 2px;
+}
+
+.o_schedule_kanban .schedule-time-sep {
+    color: #9aa3b5;
+    font-weight: 400;
+}

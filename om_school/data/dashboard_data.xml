@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="school_dashboard_default"
+            model="school.dashboard">
+        <field name="name">Dashboard</field>
+    </record>
+
+</odoo>

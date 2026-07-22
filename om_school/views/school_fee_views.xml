@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_school_fee_list" model="ir.ui.view">
+        <field name="name">school.fee.list</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <list string="School Fees" decoration-muted="state == 'cancelled'">
+                <field name="receipt_no"/>
+                <field name="student_id"/>
+                <field name="fee_type_id"/>
+                <field name="payment_method"/>
+                <field name="amount" sum="Total Amount"/>
+                <field name="payment_date"/>
+                <field name="state"
+                       widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-primary="state == 'confirmed'"
+                       decoration-success="state == 'paid'"
+                       decoration-muted="state == 'completed'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_school_fee_form" model="ir.ui.view">
+        <field name="name">school.fee.form</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <form string="School Fee">
+
+                <header>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_create_quotation"
+                            string="Create Quotation"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'confirmed' or sale_order_id"/>
+
+                    <button name="action_complete"
+                            string="Complete"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'paid'"/>
+
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state in ('completed', 'cancelled')"/>
+
+                    <button name="action_reset"
+                            string="Reset to Draft"
+                            type="object"
+                            invisible="state != 'cancelled'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,confirmed,completed,cancelled"/>
+                </header>
+
+                <sheet>
+
+                    <widget name="web_ribbon"
+                            title="Cancelled"
+                            bg_color="text-bg-danger"
+                            invisible="state != 'cancelled'"/>
+
+                    <widget name="web_ribbon"
+                            title="Paid"
+                            bg_color="text-bg-success"
+                            invisible="state != 'paid'"/>
+
+                    <div class="oe_title">
+                        <span class="o_form_label text-muted">
+                            Receipt
+                            <field name="receipt_no" readonly="1" class="oe_inline"/>
+                        </span>
+
+                        <h1>
+                            <field name="student_id"/>
+                        </h1>
+                    </div>
+
+                    <group>
+
+                        <group string="Payment Information">
+                            <field name="fee_type_id"/>
+                            <field name="amount"/>
+                            <field name="payment_method"/>
+                            <field name="payment_date"/>
+                        </group>
+
+                        <group string="Sales">
+                            <field name="sale_order_id" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                        </group>
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Notes">
+                            <field name="note"
+                                   nolabel="1"
+                                   placeholder="Internal notes..."/>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_school_fee_kanban" model="ir.ui.view">
+        <field name="name">school.fee.kanban</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <kanban class="o_fee_kanban">
+
+                <field name="receipt_no"/>
+                <field name="student_id"/>
+                <field name="amount"/>
+                <field name="payment_date"/>
+                <field name="payment_method"/>
+                <field name="state"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click fee-card state-#{record.state.raw_value}">
+
+                            <div class="fee-card-header">
+                                <strong class="fee-student">
+                                    <field name="student_id"/>
+                                </strong>
+                                <span t-attf-class="fee-state-badge state-#{record.state.raw_value}">
+                                    <field name="state"/>
+                                </span>
+                            </div>
+
+                            <div class="fee-amount">
+                                <field name="amount"/>
+                            </div>
+
+                            <div class="fee-card-footer">
+                                <span class="fee-receipt">
+                                    <i class="fa fa-hashtag"/>
+                                    <field name="receipt_no"/>
+                                </span>
+                                <span class="fee-date">
+                                    <i class="fa fa-calendar"/>
+                                    <field name="payment_date"/>
+                                </span>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_school_fee_search" model="ir.ui.view">
+        <field name="name">school.fee.search</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <search string="School Fees">
+                <field name="receipt_no"/>
+                <field name="student_id"/>
+                <field name="fee_type_id"/>
+
+                <filter string="Draft" name="filter_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Confirmed" name="filter_confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Paid" name="filter_paid" domain="[('state', '=', 'paid')]"/>
+                <filter string="Completed" name="filter_completed" domain="[('state', '=', 'completed')]"/>
+                <filter string="Cancelled" name="filter_cancelled" domain="[('state', '=', 'cancelled')]"/>
+
+                <separator/>
+                <filter string="This Month" name="filter_this_month"
+                        domain="[('payment_date', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+
+
+                    <filter string="Student" name="groupby_student" context="{'group_by': 'student_id'}"/>
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Payment Method" name="groupby_payment_method" context="{'group_by': 'payment_method'}"/>
+                    <filter string="Payment Date" name="groupby_payment_date" context="{'group_by': 'payment_date'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_school_fee" model="ir.actions.act_window">
+        <field name="name">School Fees</field>
+        <field name="res_model">school.fee</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_school_fee_search"/>
+        <field name="context">{'search_default_filter_draft': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No fee records found. Create the first one!
+            </p>
+        </field>
+    </record>
+
+</odoo>

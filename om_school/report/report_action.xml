@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_book_receipt" model="ir.actions.report">
+        <field name="name">Book Receipt</field>
+        <field name="model">school.book.receipt</field>
+        <field name="report_type">qweb-pdf</field>
+
+        <field name="report_name">om_school.book_receipt_report</field>
+        <field name="report_file">om_school.book_receipt_report</field>
+
+        <!-- REQUIRED -->
+        <field name="binding_model_id" ref="model_school_book_receipt"/>
+        <field name="binding_type">report</field>
+
+        <field name="print_report_name">
+            "'Book Receipt - %s' % object.receipt_no"
+        </field>
+    </record>
+
+</odoo>

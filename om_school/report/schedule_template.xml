@@ -5,6 +5,7 @@
 
         <t t-call="web.html_container">
 
+
             <t t-foreach="docs" t-as="schedule">
 
                 <t t-call="web.external_layout">
@@ -19,26 +20,35 @@
                             Academic Year 2026
                         </h4>
 
-                        <hr/>
+                    <br/>
+
+
+
 
                         <table class="table table-bordered">
 
                             <tr>
-                                <th width="30%">Class</th>
+                                <th width="30%" style="background:#0B5394;color:white;">
+                                    Class
+                                </th>
                                 <td>
                                     <span t-field="schedule.class_id"/>
                                 </td>
                             </tr>
 
                             <tr>
-                                <th>Teacher</th>
+                                <th width="30%" style="background:#0B5394;color:white;">
+                                    Teacher
+                                </th>
                                 <td>
                                     <span t-field="schedule.teacher_id"/>
                                 </td>
                             </tr>
 
                             <tr>
-                                <th>Subject</th>
+                                <th width="30%" style="background:#0B5394;color:white;">
+                                    Subject
+                                </th>
                                 <td>
                                     <span t-field="schedule.subject_id"/>
                                 </td>
@@ -51,20 +61,28 @@
                         <table class="table table-bordered">
 
                             <tr>
-                                <th width="30%">Day</th>
+                                <th width="30%" style="background:#0B5394;color:white;">
+                                    Day
+                                </th>
                                 <td>
                                     <span t-field="schedule.day"/>
                                 </td>
                             </tr>
 
-                            <tr>
-                                <th>Time</th>
-                                <td>
-                                    <span t-field="schedule.start_time"/>
-                                    -
-<!--                                    <span t-field="schedule.end_time"/>-->
-                                </td>
-                            </tr>
+                                <tr>
+                                    <th width="30%" style="background:#0B5394;color:white;">
+                                        Time
+                                    </th>
+
+                                    <td style="font-size:16px;font-weight:bold;color:#0B5394;padding:12px;">
+
+                                    <span t-esc="'%02d:00' % int(schedule.start_time)"/>
+                                     -
+                                    <span t-esc="'%02d:00' % int(schedule.end_time)"/>
+
+                                    </td>
+
+                                </tr>
 
                         </table>
 
@@ -72,8 +90,9 @@
 
                         <h4>Notes</h4>
 
-                        <p t-if="schedule.subject_id">
-                            This class follows the weekly timetable.
+                         <p>
+                            This report was generated from the School Management System.
+                            Please follow the schedule above.
                         </p>
 
                         <p t-if="not schedule.subject_id">
@@ -82,21 +101,51 @@
 
                         <br/><br/><br/>
 
-                        <table width="100%">
-                            <tr>
+                        <!-- Signature Section -->
+                <div style="margin-top:80px; width:100%;">
 
-                                <td style="text-align:center;">
-                                    ___________________<br/>
-                                    Teacher Signature
-                                </td>
+                    <table style="width:100%; border:none;">
 
-                                <td style="text-align:center;">
-                                    ___________________<br/>
-                                    Principal Signature
-                                </td>
+                        <tr>
 
-                            </tr>
-                        </table>
+                            <td style="width:50%; text-align:center; border:none; vertical-align:top;">
+
+                                <strong>Teacher</strong>
+
+                                <div style="height:70px;"></div>
+
+                                <div style="border-top:1px solid #000; width:180px; margin:0 auto;"></div>
+
+                                <div style="margin-top:8px;">
+                                    Signature
+                                </div>
+
+                            </td>
+
+                            <td style="width:50%; text-align:center; border:none; vertical-align:top;">
+
+                                <strong>Principal</strong>
+
+                                <div style="height:70px;"></div>
+
+                                <div style="border-top:1px solid #000; width:180px; margin:0 auto;"></div>
+
+                                <div style="margin-top:8px;">
+                                    Signature
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+                        <hr/>
+
+                    <p style="text-align:center;font-size:12px;color:gray;">
+                        Generated by School Management System
+                    </p>
 
                     </div>
 

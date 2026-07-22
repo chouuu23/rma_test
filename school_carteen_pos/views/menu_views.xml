@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action -->
+    <record id="action_school_canteen_products" model="ir.actions.act_window">
+        <field name="name">Canteen Products</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_canteen_product', '=', True)]</field>
+        <field name="context">{'default_is_canteen_product': True}</field>
+    </record>
+
+    <!-- Root Application Menu -->
+    <menuitem
+        id="menu_school_canteen_root"
+        name="School Canteen"
+        sequence="10"
+        web_icon="school_canteen_pos,static/description/icon.png"
+    />
+
+    <!-- Child Menu -->
+    <menuitem
+        id="menu_school_canteen_products"
+        name="Products"
+        parent="menu_school_canteen_root"
+        action="action_school_canteen_products"
+        sequence="10"
+    />
+    <!-- Purchase -->
+    <menuitem
+        id="menu_school_canteen_orders"
+        name="Purchase"
+        parent="menu_school_canteen_root"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_school_canteen_rfq"
+        name="Request for Quotation"
+        parent="menu_school_canteen_orders"
+        action="purchase.purchase_rfq"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_school_canteen_po"
+        name="Purchase Orders"
+        parent="menu_school_canteen_orders"
+        action="purchase.purchase_form_action"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_school_canteen_vendor"
+        name="Vendors"
+        parent="menu_school_canteen_orders"
+        action="account.res_partner_action_supplier"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_school_canteen_inventory"
+        name="Inventory"
+        parent="menu_school_canteen_root"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_school_canteen_receipt"
+        name="Receipts"
+        parent="menu_school_canteen_inventory"
+        action="stock.method_action_picking_tree_incoming"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_school_canteen_accounting"
+        name="Accounting"
+        parent="menu_school_canteen_root"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_school_canteen_vendor_bill"
+        name="Vendor Bills"
+        parent="menu_school_canteen_accounting"
+        action="account.action_move_in_invoice_type"
+        sequence="10"/>
+
+</odoo>

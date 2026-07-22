@@ -1,0 +1,92 @@
+/* =========================================================
+   School Fee Kanban Card Theme
+   ========================================================= */
+
+.o_fee_kanban {
+    background: #f7f8fb;
+    padding: 8px;
+}
+
+.o_fee_kanban .fee-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-left: 4px solid #9ca3af;
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 4px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.05);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.o_fee_kanban .fee-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(16, 24, 40, 0.08);
+}
+
+.o_fee_kanban .fee-card.state-draft     { border-left-color: #93c5fd; }
+.o_fee_kanban .fee-card.state-confirmed { border-left-color: #4f7cff; }
+.o_fee_kanban .fee-card.state-paid      { border-left-color: #16a34a; }
+.o_fee_kanban .fee-card.state-completed { border-left-color: #9ca3af; }
+.o_fee_kanban .fee-card.state-cancelled { border-left-color: #ef4444; }
+
+.o_fee_kanban .fee-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.o_fee_kanban .fee-student {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.o_fee_kanban .fee-state-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: capitalize;
+    border-radius: 20px;
+    padding: 3px 10px;
+    white-space: nowrap;
+    background: #f0f2fa;
+    color: #4f5b76;
+}
+
+.o_fee_kanban .fee-state-badge.state-draft     { background: #eaf2ff; color: #3b82f6; }
+.o_fee_kanban .fee-state-badge.state-confirmed { background: #eaf0ff; color: #4f7cff; }
+.o_fee_kanban .fee-state-badge.state-paid      { background: #e8f8ee; color: #16a34a; }
+.o_fee_kanban .fee-state-badge.state-completed { background: #f0f2f5; color: #6b7280; }
+.o_fee_kanban .fee-state-badge.state-cancelled { background: #fde8e8; color: #ef4444; }
+
+.o_fee_kanban .fee-amount {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 12px;
+}
+
+.o_fee_kanban .fee-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eef0f5;
+    padding-top: 10px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.o_fee_kanban .fee-receipt,
+.o_fee_kanban .fee-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.o_fee_kanban .fee-receipt i,
+.o_fee_kanban .fee-date i {
+    color: #9aa3b5;
+}

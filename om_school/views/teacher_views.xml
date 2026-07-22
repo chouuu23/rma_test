@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Tree View -->
-    <record id="view_school_teacher_tree" model="ir.ui.view">
-        <field name="name">school.teacher.tree</field>
+    <!-- List View -->
+    <record id="view_school_teacher_list" model="ir.ui.view">
+        <field name="name">school.teacher.list</field>
         <field name="model">school.teacher</field>
         <field name="arch" type="xml">
-            <tree>
+            <list string="Teachers" decoration-muted="not active" sample="1">
+
                 <field name="employee_id"/>
                 <field name="name"/>
-                <field name="gender"/>
-                <field name="phone"/>
+                <field name="gender" widget="badge"
+                       decoration-info="gender == 'male'"
+                       decoration-danger="gender == 'female'"/>
                 <field name="specialization"/>
-                <field name="salary"/>
-            </tree>
+                <field name="phone" widget="phone" optional="show"/>
+                <field name="email" widget="email" optional="hide"/>
+                <field name="date_of_birth" optional="hide"/>
+                <field name="salary" widget="monetary" sum="Total Salary"/>
+                <field name="active" invisible="1"/>
+            </list>
         </field>
     </record>
 
@@ -22,44 +28,194 @@
         <field name="name">school.teacher.form</field>
         <field name="model">school.teacher</field>
         <field name="arch" type="xml">
-            <form>
-                <sheet>
-                    <group>
-                        <group>
-                            <field name="name"/>
-                            <field name="employee_id"/>
-                            <field name="gender"/>
-                            <field name="date_of_birth"/>
-                            <field name="phone"/>
-                            <field name="email"/>
-                            <field name="specialization"/>
-                            <field name="salary"/>
-                            <field name="active"/>
-                        </group>
+            <form string="Teacher">
 
-                        <group>
-                            <field name="image"
-                                   widget="image"
-                                   options="{'size': [180, 180]}"/>
+                <header>
+                    <button name="toggle_active" type="object"
+                            string="Archive" class="btn-secondary"
+                            invisible="not active" icon="fa-archive"
+                            confirm="Are you sure you want to archive this teacher?"/>
+                    <button name="toggle_active" type="object"
+                            string="Un-Archive" class="btn-secondary"
+                            invisible="active" icon="fa-undo"/>
+                </header>
+
+                <sheet>
+                    <field name="active" invisible="1"/>
+
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive"
+                                invisible="not active">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Archive</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <field name="image" widget="image" class="oe_avatar"
+                           options="{'preview_image': 'image', 'size': [120, 120]}"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Teacher Name"/>
+                        </h1>
+                        <h3>
+                            <field name="specialization" placeholder="Specialization"/>
+                        </h3>
+                        <field name="gender" widget="radio" options="{'horizontal': true}"/>
+                    </div>
+
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_id"/>
+                            <field name="date_of_birth"/>
+                        </group>
+                        <group string="Contact Details">
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Compensation">
+
+                            <field name="salary" widget="monetary"/>
                         </group>
                     </group>
 
                     <notebook>
-                        <page string="Address">
+                        <page string="Address" name="address_page">
                             <field name="address"/>
                         </page>
                     </notebook>
+
                 </sheet>
             </form>
         </field>
     </record>
 
+    <!-- Kanban View -->
+    <record id="view_school_teacher_kanban" model="ir.ui.view">
+        <field name="name">school.teacher.kanban</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+            <kanban class="o_teacher_kanban" sample="1">
+
+                <field name="name"/>
+                <field name="image"/>
+                <field name="gender"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="specialization"/>
+                <field name="salary"/>
+                <field name="active"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click teacher-card gender-#{record.gender.raw_value} #{record.active.raw_value ? '' : 'o_kanban_record_archived'}">
+
+                            <div class="teacher-card-header">
+                                <img t-if="record.image.raw_value"
+                                     t-attf-src="/web/image/school.teacher/#{record.id.raw_value}/image"
+                                     class="teacher-avatar-img"/>
+                                <div t-else="" class="teacher-avatar">
+                                    <t t-esc="record.name.value ? record.name.value.charAt(0).toUpperCase() : '?'"/>
+                                </div>
+
+                                <div class="teacher-header-text">
+                                    <strong class="teacher-name">
+                                        <field name="name"/>
+                                    </strong>
+                                    <span class="teacher-specialization badge rounded-pill text-bg-light">
+                                        <field name="specialization"/>
+                                    </span>
+                                </div>
+
+                                <span t-if="!record.active.raw_value" class="badge text-bg-danger teacher-archived-badge">Archived</span>
+                            </div>
+
+                            <div class="teacher-card-body">
+                                <div class="teacher-row" t-if="record.phone.raw_value">
+                                    <i class="fa fa-phone me-2"/>
+                                    <field name="phone"/>
+                                </div>
+                                <div class="teacher-row" t-if="record.email.raw_value">
+                                    <i class="fa fa-envelope-o me-2"/>
+                                    <field name="email"/>
+                                </div>
+                            </div>
+
+                            <div class="teacher-card-footer d-flex justify-content-between align-items-center">
+                                <span t-attf-class="badge #{record.gender.raw_value == 'male' ? 'text-bg-info' : 'text-bg-danger'}">
+                                    <field name="gender"/>
+                                </span>
+
+                                <field name="salary" widget="monetary"/>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_school_teacher_search" model="ir.ui.view">
+    <field name="name">school.teacher.search</field>
+    <field name="model">school.teacher</field>
+    <field name="arch" type="xml">
+        <search string="Teachers">
+            <field name="name"/>
+            <field name="employee_id"/>
+            <field name="specialization"/>
+
+            <separator/>
+
+            <filter string="Male"
+                    name="filter_male"
+                    domain="[('gender','=','male')]"/>
+
+            <filter string="Female"
+                    name="filter_female"
+                    domain="[('gender','=','female')]"/>
+
+            <filter string="Archived"
+                    name="filter_archived"
+                    domain="[('active','=',False)]"/>
+
+            <separator/>
+
+            <filter string="Group by Specialization"
+                    name="group_specialization"
+                    context="{'group_by':'specialization'}"/>
+
+            <filter string="Group by Gender"
+                    name="group_gender"
+                    context="{'group_by':'gender'}"/>
+        </search>
+    </field>
+</record>
+
     <!-- Action -->
     <record id="action_school_teachers" model="ir.actions.act_window">
         <field name="name">Teachers</field>
         <field name="res_model">school.teacher</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_school_teacher_search"/>
+        <field name="context">{'search_default_filter_archived': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No teachers found. Add your first teacher!
+            </p>
+            <p>
+                Manage your school's teaching staff, track contact info, specializations and salaries.
+            </p>
+        </field>
     </record>
-
 
 </odoo>

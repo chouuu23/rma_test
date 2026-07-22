@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+<template id="book_receipt_report">
+
+        <t t-call="web.html_container">
+
+        <t t-foreach="docs" t-as="o">
+
+        <t t-call="web.external_layout">
+
+        <div class="page">
+
+        <h2 class="text-center">
+        Book Receipt
+        </h2>
+
+        <table class="table table-sm">
+
+        <tr>
+        <td><strong>Receipt No</strong></td>
+        <td>
+        <span t-field="o.name"/>
+        </td>
+
+        <td><strong>Date</strong></td>
+        <td>
+        <span t-field="o.receipt_date"/>
+        </td>
+        </tr>
+
+        <tr>
+        <td><strong>Supplier</strong></td>
+        <td>
+        <span t-field="o.supplier_id"/>
+        </td>
+
+        <td><strong>Purchase Order</strong></td>
+        <td>
+        <span t-field="o.purchase_order_id"/>
+        </td>
+        </tr>
+
+        </table>
+
+        <br/>
+
+        <table class="table table-bordered">
+
+        <thead>
+
+        <tr>
+
+        <th>#</th>
+
+        <th>Book</th>
+
+        <th class="text-end">
+        Qty
+        </th>
+
+        <th class="text-end">
+        Unit Price
+        </th>
+
+        <th class="text-end">
+        Subtotal
+        </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <t t-foreach="o.line_ids" t-as="line" t-foreach-index="idx">
+    <tr>
+
+        <td>-</td>
+
+        <td>
+            <span t-field="line.book_id"/>
+        </td>
+
+        <td class="text-end">
+            <span t-field="line.quantity"/>
+        </td>
+
+        <td class="text-end">
+            <span t-field="line.unit_price"/>
+        </td>
+
+        <td class="text-end">
+            <span t-field="line.subtotal"/>
+        </td>
+
+    </tr>
+</t>
+
+        </tbody>
+
+        </table>
+
+        <div class="mt32">
+
+        <h4 class="text-end">
+
+        Grand Total :
+
+        <span t-field="o.amount_total"/>
+
+        </h4>
+
+        </div>
+
+        </div>
+
+        </t>
+
+        </t>
+
+        </t>
+
+</template>
+
+</odoo>

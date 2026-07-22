@@ -1,49 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem
-        id="menu_school_root"
-        name="School"
-        web_icon="om_school,static/description/school.png"
-        groups="om_school.group_school_manager,om_school.group_school_teacher,om_school.group_school_student"/>
+    <!-- Root Menu -->
+<menuitem
+    id="menu_school_root"
+    name="School"
+    web_icon="om_school,static/description/school.png"
+    groups="om_school.group_school_manager,om_school.group_school_teacher,om_school.group_school_student"/>
 
+
+    <menuitem
+        id="menu_school_dashboard"
+        name="Dashboard"
+        parent="menu_school_root"
+        action="action_school_dashboard"
+        sequence="0"/>
+
+    <!-- Students -->
     <menuitem
         id="menu_student_root"
         name="Students"
         parent="menu_school_root"
-        action="action_school_students"/>
+        action="action_school_students"
+        sequence="10"/>
 
+    <!-- Teachers -->
     <menuitem
         id="menu_teacher_root"
         name="Teachers"
         parent="menu_school_root"
-        action="action_school_teachers"/>
+        action="action_school_teachers"
+        sequence="20"/>
 
+    <!-- Subjects -->
     <menuitem
         id="menu_subject_root"
         name="Subjects"
         parent="menu_school_root"
-        action="action_school_subjects"/>
+        action="action_school_subjects"
+        sequence="30"/>
 
-    <menuitem
-        id="menu_school_attendance"
-        name="Attendance"
-        parent="menu_school_root"
-        action="action_school_attendance"
-        sequence="40"/>
-
+    <!-- Classes -->
     <menuitem
         id="menu_class_root"
         name="Classes"
         parent="menu_school_root"
         action="action_school_classes"
-        sequence="25"/>
+        sequence="40"/>
 
+    <!-- Attendance -->
+    <menuitem
+        id="menu_school_attendance"
+        name="Attendance"
+        parent="menu_school_root"
+        action="action_school_attendance"
+        sequence="50"/>
+
+    <!-- Schedule -->
     <menuitem
         id="menu_schedule_root"
         name="Schedule"
         parent="menu_school_root"
         action="action_school_schedule"
-        sequence="50"/>
+        sequence="60"/>
+
+    <!-- School Fees -->
+    <menuitem
+        id="menu_school_fee"
+        name="School Fees"
+        parent="menu_school_root"
+        action="action_school_fee"
+        sequence="70"/>
+
+    <menuitem
+        id="menu_school_major"
+        name="Majors"
+        parent="menu_school_root"
+        action="action_school_major"
+        sequence="6"/>
+
+
+
+    <!-- Parent Menu -->
+    <menuitem id="menu_purchase_book"
+              name="Purchase Books"
+              parent="menu_school_root"
+              sequence="70"/>
+
+
+    <menuitem
+            id="menu_school_book_receipt"
+            name="Book Receipts"
+            parent="menu_purchase_book"
+            action="action_school_book_receipt"
+            sequence="4"/>
+
+    <!-- Child Menu -->
+    <menuitem id="menu_school_supplier"
+              name="Suppliers"
+              parent="menu_purchase_book"
+              action="action_school_supplier"
+              sequence="1"/>
+
+    <menuitem id="menu_school_book"
+              name="Books"
+              parent="menu_purchase_book"
+              action="action_school_book"
+              sequence="1"/>
+
+    <menuitem id="menu_school_purchase_order"
+              name="Purchase Orders"
+              parent="menu_purchase_book"
+              action="action_school_purchase_order"
+              sequence="2"/>
+
+    <menuitem
+            id="menu_school_vendor_bill"
+            name="Vendor Bills"
+            parent="menu_purchase_book"
+            action="action_school_vendor_bill"
+            sequence="5"/>
+
+    <menuitem
+            id="menu_school_fee_type"
+            name="Fee Types"
+            parent="menu_school_root"
+            action="action_school_fee_type"
+            sequence="35"/>
+    
 
 </odoo>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+
+
+    <record id="view_school_book_receipt_list" model="ir.ui.view">
+    <field name="name">school.book.receipt.list</field>
+    <field name="model">school.book.receipt</field>
+
+    <field name="arch" type="xml">
+        <list string="Book Receipts">
+
+            <field name="name"/>
+            <field name="purchase_order_id"/>
+            <field name="supplier_id"/>
+            <field name="receipt_date"/>
+            <field name="state" widget="badge"/>
+
+        </list>
+    </field>
+</record>
+
+    <record id="view_school_book_receipt_form" model="ir.ui.view">
+    <field name="name">school.book.receipt.form</field>
+    <field name="model">school.book.receipt</field>
+
+    <field name="arch" type="xml">
+
+        <form string="Book Receipt">
+
+    <header>
+      <button
+        name="%(action_report_book_receipt)d"
+        string="Print Receipt"
+        type="action"
+        class="btn-primary"/>
+
+
+    </header>
+
+    <sheet>
+
+        <div class="oe_title">
+            <label for="name"/>
+            <h1>
+                <field name="name" readonly="1"/>
+            </h1>
+        </div>
+
+        <group>
+
+            <group string="Receipt Information">
+                <field name="purchase_order_id"/>
+                <field name="supplier_id"/>
+            </group>
+
+            <group string="Receipt">
+                <field name="receipt_date"/>
+            </group>
+
+        </group>
+
+        <notebook>
+
+            <page string="Received Books">
+
+                <field name="line_ids">
+
+                    <list editable="bottom">
+
+                        <field name="book_id"/>
+                        <field name="quantity"/>
+                        <field name="unit_price"/>
+                        <field name="subtotal" readonly="1"/>
+
+                    </list>
+
+                </field>
+
+            </page>
+
+        </notebook>
+
+    </sheet>
+
+</form>
+
+    </field>
+</record>
+
+
+    <record id="view_school_book_receipt_search" model="ir.ui.view">
+    <field name="name">school.book.receipt.search</field>
+    <field name="model">school.book.receipt</field>
+
+    <field name="arch" type="xml">
+
+        <search>
+
+            <field name="name"/>
+
+            <field name="supplier_id"/>
+
+        </search>
+
+    </field>
+</record>
+
+    <record id="action_school_book_receipt"
+        model="ir.actions.act_window">
+
+    <field name="name">Book Receipts</field>
+
+    <field name="res_model">school.book.receipt</field>
+
+    <field name="view_mode">list,form</field>
+
+    <field name="search_view_id"
+           ref="view_school_book_receipt_search"/>
+
+</record>
+
+</odoo>

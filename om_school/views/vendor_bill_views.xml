@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+
+
+    <record id="view_school_vendor_bill_list" model="ir.ui.view">
+    <field name="name">school.vendor.bill.list</field>
+    <field name="model">school.vendor.bill</field>
+    <field name="arch" type="xml">
+        <list string="Vendor Bills">
+            <field name="name"/>
+            <field name="supplier_id"/>
+            <field name="purchase_order_id"/>
+            <field name="receipt_id"/>
+            <field name="bill_date"/>
+            <field name="total_amount"/>
+            <field name="state" widget="badge"/>
+        </list>
+    </field>
+</record>
+
+    <!-- Form View -->
+   <record id="view_school_vendor_bill_form" model="ir.ui.view">
+    <field name="name">school.vendor.bill.form</field>
+    <field name="model">school.vendor.bill</field>
+    <field name="arch" type="xml">
+
+        <form string="Vendor Bill">
+
+<header>
+
+    <button name="action_post"
+            string="Post"
+            type="object"
+            class="btn-primary"
+            invisible="state != 'draft'"/>
+
+    <button name="action_register_payment"
+            string="Register Payment"
+            type="object"
+            class="btn-primary"
+            invisible="state != 'posted'"/>
+
+    <button name="action_cancel"
+            string="Cancel"
+            type="object"
+            invisible="state == 'cancel'"/>
+
+    <button name="action_reset_draft"
+            string="Reset to Draft"
+            type="object"
+            invisible="state == 'draft'"/>
+
+    <field name="state"
+           widget="statusbar"
+           statusbar_visible="draft,posted,paid,cancel"/>
+
+</header>
+
+    <sheet>
+
+        <group>
+
+            <group>
+                <field name="supplier_id"/>
+                <field name="purchase_order_id"/>
+            </group>
+
+            <group>
+                <field name="receipt_id"/>
+                <field name="bill_date"/>
+            </group>
+
+        </group>
+
+    </sheet>
+
+</form>
+
+    </field>
+</record>
+    <!-- Search View -->
+    <record id="view_school_vendor_bill_search" model="ir.ui.view">
+        <field name="name">school.vendor.bill.search</field>
+        <field name="model">school.vendor.bill</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <field name="name"/>
+                <field name="supplier_id"/>
+
+                <filter string="Draft"
+                        name="draft"
+                        domain="[('state','=','draft')]"/>
+
+                <filter string="Posted"
+                        name="posted"
+                        domain="[('state','=','posted')]"/>
+
+                <filter string="Paid"
+                        name="paid"
+                        domain="[('state','=','paid')]"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_school_vendor_bill"
+            model="ir.actions.act_window">
+
+        <field name="name">Vendor Bills</field>
+        <field name="res_model">school.vendor.bill</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id"
+               ref="view_school_vendor_bill_search"/>
+
+    </record>
+
+</odoo>

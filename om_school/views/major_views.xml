@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List -->
+    <record id="view_school_major_list" model="ir.ui.view">
+        <field name="name">school.major.list</field>
+        <field name="model">school.major</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+    <record id="view_school_major_form" model="ir.ui.view">
+        <field name="name">school.major.form</field>
+        <field name="model">school.major</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group string="Major Information">
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="description"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_school_major" model="ir.actions.act_window">
+        <field name="name">Majors</field>
+        <field name="res_model">school.major</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

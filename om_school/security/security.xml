@@ -7,22 +7,30 @@
         <field name="sequence">20</field>
     </record>
 
-    <!-- School Manager -->
+    <!-- Privilege -->
+    <record id="privilege_school" model="res.groups.privilege">
+        <field name="name">School</field>
+        <field name="category_id" ref="om_school.module_category_school"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <!-- Groups -->
     <record id="group_school_manager" model="res.groups">
         <field name="name">School Manager</field>
-        <field name="category_id" ref="om_school.module_category_school"/>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="om_school.privilege_school"/>
     </record>
 
-    <!-- Teacher -->
     <record id="group_school_teacher" model="res.groups">
         <field name="name">Teacher</field>
-        <field name="category_id" ref="om_school.module_category_school"/>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="om_school.privilege_school"/>
     </record>
 
-    <!-- Student -->
     <record id="group_school_student" model="res.groups">
         <field name="name">Student</field>
-        <field name="category_id" ref="om_school.module_category_school"/>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="om_school.privilege_school"/>
     </record>
 
 </odoo>

@@ -1,0 +1,341 @@
+/* ==========================================================================
+   School Management Dashboard — professional/enterprise theme
+   Place at: static/src/css/school_dashboard.css
+   Register in __manifest__.py under 'assets':
+     'web.assets_backend': [
+         'your_module/static/src/css/school_dashboard.css',
+     ],
+   ========================================================================== */
+
+.o_school_dashboard {
+    background: #f5f6f8;
+    padding: 28px;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1c2230;
+}
+
+/* -------------------- Header -------------------- */
+.o_school_dashboard .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    background: #14213d;
+    border-radius: 10px;
+    padding: 30px 34px;
+    margin-bottom: 26px;
+    border: 1px solid #14213d;
+}
+
+.o_school_dashboard .dashboard-header-text .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #8fa3d4;
+    margin-bottom: 8px;
+}
+
+.o_school_dashboard .dashboard-header-text h1 {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+}
+
+.o_school_dashboard .dashboard-header-text p {
+    color: #aab4c8;
+    font-size: 13.5px;
+    margin: 0;
+    max-width: 520px;
+    line-height: 1.5;
+}
+
+.o_school_dashboard .dashboard-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 12px 22px;
+}
+
+.o_school_dashboard .dashboard-info-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.o_school_dashboard .dashboard-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.o_school_dashboard .dashboard-info-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #78849c;
+}
+
+.o_school_dashboard .dashboard-info-item .o_field_widget {
+    color: #fff;
+    font-weight: 600;
+    font-size: 13.5px;
+}
+
+/* -------------------- KPI Cards -------------------- */
+.o_school_dashboard .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.o_school_dashboard .dashboard-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid #e6e8ee;
+    border-left: 3px solid transparent;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.o_school_dashboard .dashboard-card:hover {
+    box-shadow: 0 6px 16px -8px rgba(20, 33, 61, 0.14);
+}
+
+.o_school_dashboard .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.o_school_dashboard .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    background: #f1f3f8;
+}
+
+.o_school_dashboard .card-body .title {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #8891a3;
+    margin-bottom: 6px;
+}
+
+.o_school_dashboard .card-body .value {
+    font-size: 26px;
+    font-weight: 700;
+    color: #14213d;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_school_dashboard .dashboard-link {
+    align-self: flex-start;
+    padding: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #4256a6;
+    border: none;
+    background: none;
+}
+
+.o_school_dashboard .dashboard-link:hover {
+    text-decoration: underline;
+    color: #14213d;
+}
+
+/* Card accent + icon colors — muted, single-hue per card, not candy gradients */
+.o_school_dashboard .dashboard-card.student { border-left-color: #4256a6; }
+.o_school_dashboard .dashboard-card.student .card-icon { color: #4256a6; }
+
+.o_school_dashboard .dashboard-card.teacher { border-left-color: #2f7a5c; }
+.o_school_dashboard .dashboard-card.teacher .card-icon { color: #2f7a5c; }
+
+.o_school_dashboard .dashboard-card.subject { border-left-color: #6a4ea6; }
+.o_school_dashboard .dashboard-card.subject .card-icon { color: #6a4ea6; }
+
+.o_school_dashboard .dashboard-card.classes { border-left-color: #b1791c; }
+.o_school_dashboard .dashboard-card.classes .card-icon { color: #b1791c; }
+
+.o_school_dashboard .dashboard-card.fee { border-left-color: #1c7d7d; }
+.o_school_dashboard .dashboard-card.fee .card-icon { color: #1c7d7d; }
+
+.o_school_dashboard .dashboard-card.unpaid { border-left-color: #a83b3b; }
+.o_school_dashboard .dashboard-card.unpaid .card-icon { color: #a83b3b; }
+.o_school_dashboard .dashboard-card.unpaid .card-body .value { color: #a83b3b; }
+
+/* -------------------- Panels -------------------- */
+.o_school_dashboard .dashboard-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.o_school_dashboard .dashboard-panel {
+    background: #fff;
+    border-radius: 8px;
+    padding: 22px 24px;
+    border: 1px solid #e6e8ee;
+}
+
+.o_school_dashboard .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eef0f4;
+}
+
+.o_school_dashboard .panel-header h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #14213d;
+    margin: 0;
+}
+
+.o_school_dashboard .panel-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #8891a3;
+    background: #f1f3f8;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.o_school_dashboard .summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid #f1f2f7;
+    font-size: 13.5px;
+}
+
+.o_school_dashboard .summary-item:last-child {
+    border-bottom: none;
+}
+
+.o_school_dashboard .summary-label {
+    color: #4a5266;
+}
+
+.o_school_dashboard .summary-item strong {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.o_school_dashboard .text-success { color: #2f7a5c !important; }
+.o_school_dashboard .text-danger { color: #a83b3b !important; }
+
+.o_school_dashboard .gender-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.o_school_dashboard .gender-table tr {
+    border-bottom: 1px solid #f1f2f7;
+}
+
+.o_school_dashboard .gender-table tr:last-child {
+    border-bottom: none;
+}
+
+.o_school_dashboard .gender-table td {
+    padding: 11px 0;
+    font-size: 13.5px;
+    color: #4a5266;
+}
+
+.o_school_dashboard .gender-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.o_school_dashboard .gender-dot.male { background: #4256a6; }
+.o_school_dashboard .gender-dot.female { background: #a34e7c; }
+
+.o_school_dashboard .value-cell {
+    text-align: right;
+    font-weight: 700;
+    font-size: 15px;
+    color: #14213d;
+    font-variant-numeric: tabular-nums;
+}
+
+/* -------------------- Action panel (Recent Students) -------------------- */
+.o_school_dashboard .dashboard-panel-action {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.o_school_dashboard .panel-action-text h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #14213d;
+    margin-bottom: 4px;
+}
+
+.o_school_dashboard .panel-action-text p {
+    color: #7c8092;
+    font-size: 13px;
+    margin: 0;
+}
+
+.o_school_dashboard .dashboard-panel-action .btn-primary {
+    background: #14213d;
+    border-color: #14213d;
+    border-radius: 6px;
+    padding: 9px 20px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.o_school_dashboard .dashboard-panel-action .btn-primary:hover {
+    background: #223055;
+    border-color: #223055;
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 900px) {
+    .o_school_dashboard .dashboard-row {
+        grid-template-columns: 1fr;
+    }
+    .o_school_dashboard .dashboard-panel-action {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .o_school_dashboard .dashboard-info {
+        flex-wrap: wrap;
+    }
+}

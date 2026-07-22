@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Teacher Kanban Card Styling
+   Place this file at: custom_addons/om_school/static/src/scss/teacher_kanban.scss
+   and add it to your manifest's assets under 'web.assets_backend'
+   ========================================================================== */
+
+.o_teacher_kanban .o_kanban_record {
+    padding: 0;
+}
+
+.teacher-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+    width: 100%;
+}
+
+.teacher-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.teacher-card.o_kanban_record_archived {
+    opacity: 0.6;
+    filter: grayscale(40%);
+}
+
+/* Left accent border by gender */
+.teacher-card.gender-male {
+    border-left: 4px solid #4a90d9;
+}
+
+.teacher-card.gender-female {
+    border-left: 4px solid #e75480;
+}
+
+/* ---- Header ---- */
+.teacher-card-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 14px 10px 14px;
+    background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.teacher-avatar-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1px #e0e0e0;
+}
+
+.teacher-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    color: #fff;
+    background: linear-gradient(135deg, #6c8ef2, #a06cf2);
+}
+
+.teacher-header-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.teacher-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2b2b2b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.teacher-specialization {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    width: fit-content;
+}
+
+.teacher-archived-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 10px;
+    letter-spacing: 0.02em;
+}
+
+/* ---- Body ---- */
+.teacher-card-body {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.teacher-row {
+    display: flex;
+    align-items: center;
+    font-size: 12.5px;
+    color: #555;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.teacher-row i {
+    width: 14px;
+    color: #999;
+    flex-shrink: 0;
+}
+
+/* ---- Footer ---- */
+.teacher-card-footer {
+    padding: 10px 14px;
+    border-top: 1px solid #f0f0f0;
+    background: #fafafa;
+    font-size: 12.5px;
+}
+
+.teacher-card-footer .badge {
+    font-size: 10.5px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+.teacher-card-footer field,
+.teacher-card-footer .o_field_widget {
+    font-weight: 600;
+    color: #2b2b2b;
+}
+
+/* ---- Responsive: tighten spacing on small screens ---- */
+@media (max-width: 576px) {
+    .teacher-card-header {
+        padding: 10px;
+    }
+
+    .teacher-avatar-img,
+    .teacher-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .teacher-name {
+        font-size: 14px;
+    }
+}

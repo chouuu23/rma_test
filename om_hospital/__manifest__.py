@@ -1,6 +1,6 @@
 {
     "name": "Hospital Management",
-    "version": "17.0.1.0.0",
+    "version": "19.0.1.0.0",
     "summary": "someone you never know",
     "author": "LyMinhChou",
     "category": "Healthcare",
@@ -43,13 +43,13 @@
 
 'assets': {
     'web.assets_backend': [
-        'om_hospital/static/src/css/hospital.css',
+        'om_hospital/static/src/scss/hospital.scss',
     ],
 },
 
     # 'assets': {
     #     'web.assets_backend': [
-    #         'om_hospital/static/src/css/hospital.css',
+    #         'om_hospital/static/src/scss/hospital.scss',
     #         'om_hospital/static/src/js/state_badge.js',
     #         'om_hospital/static/src/xml/state_badge.xml',
     #     ],

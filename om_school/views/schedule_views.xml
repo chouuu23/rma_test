@@ -1,106 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-
-    <record id="view_school_schedule_tree" model="ir.ui.view">
-        <field name="name">school.schedule.tree</field>
+    <!-- List View -->
+    <record id="view_school_schedule_list" model="ir.ui.view">
+        <field name="name">school.schedule.list</field>
         <field name="model">school.schedule</field>
         <field name="arch" type="xml">
-            <tree>
+            <list string="Class Schedule"
+                  decoration-info="day == 'monday' or day == 'wednesday' or day == 'friday'"
+                  decoration-muted="day == 'sunday'">
+                <field name="class_id"/>
+                <field name="teacher_id" widget="many2one_avatar_user"/>
+                <field name="subject_id"/>
+                <field name="day"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="end_time" widget="float_time"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_school_schedule_form" model="ir.ui.view">
+        <field name="name">school.schedule.form</field>
+        <field name="model">school.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Class Schedule">
+
+                <header>
+                    <button name="%(action_schedule_report)d"
+                            string="Print Schedule"
+                            type="action"
+                            icon="fa-print"
+                            class="btn-primary"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="subject_id" placeholder="Subject"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Class">
+                            <field name="class_id"/>
+                            <field name="teacher_id" widget="many2one_avatar_user"/>
+
+                        </group>
+                        <group string="Schedule">
+
+                            <field name="day"/>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+
+                        </group>
+                    </group>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_school_schedule_kanban" model="ir.ui.view">
+        <field name="name">school.schedule.kanban</field>
+        <field name="model">school.schedule</field>
+        <field name="arch" type="xml">
+            <kanban class="o_schedule_kanban">
                 <field name="class_id"/>
                 <field name="teacher_id"/>
                 <field name="subject_id"/>
                 <field name="day"/>
                 <field name="start_time"/>
                 <field name="end_time"/>
-            </tree>
+
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="schedule-card day-#{record.day.raw_value}">
+
+                            <div class="schedule-card-header">
+                                <strong class="schedule-subject">
+                                    <field name="subject_id"/>
+                                </strong>
+                                <span class="schedule-day-badge">
+                                    <field name="day"/>
+                                </span>
+                            </div>
+
+                            <div class="schedule-card-body">
+                                <div class="schedule-row">
+                                    <i class="fa fa-building-o"/>
+                                    <field name="class_id"/>
+                                </div>
+
+                                <div class="schedule-row">
+                                    <i class="fa fa-user"/>
+                                    <field name="teacher_id"/>
+                                </div>
+                            </div>
+
+                            <div class="schedule-card-footer">
+                                <i class="fa fa-clock-o"/>
+                                <field name="start_time" widget="float_time"/>
+                                <span class="schedule-time-sep">–</span>
+                                <field name="end_time" widget="float_time"/>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
-    <record id="view_school_schedule_form" model="ir.ui.view">
-        <field name="name">school.schedule.form</field>
-        <field name="model">school.schedule</field>
-        <field name="arch" type="xml">
-            <form>
-
-    <header>
-
-        <button
-            name="%(action_schedule_report)d"
-            string="Print Schedule"
-            type="action"
-            class="btn-primary"/>
-
-    </header>
-
-    <sheet>
-
-        <group>
-
-            <field name="class_id"/>
-            <field name="teacher_id"/>
-            <field name="subject_id"/>
-            <field name="day"/>
-            <field name="start_time"/>
-            <field name="end_time"/>
-
-        </group>
-
-    </sheet>
-
-</form>
-        </field>
-    </record>
-
+    <!-- Action -->
     <record id="action_school_schedule" model="ir.actions.act_window">
         <field name="name">Schedule</field>
         <field name="res_model">school.schedule</field>
-        <field name="view_mode">kanban,tree,form</field>
+        <field name="view_mode">kanban,list,form</field>
     </record>
-
-    <record id="view_school_schedule_kanban" model="ir.ui.view">
-    <field name="name">school.schedule.kanban</field>
-    <field name="model">school.schedule</field>
-    <field name="arch" type="xml">
-        <kanban>
-            <field name="class_id"/>
-            <field name="teacher_id"/>
-            <field name="subject_id"/>
-            <field name="day"/>
-            <field name="start_time"/>
-            <field name="end_time"/>
-
-            <templates>
-                <t t-name="kanban-box">
-                    <div class="oe_kanban_card p-3">
-
-                        <strong>
-                            <field name="subject_id"/>
-                        </strong>
-
-                        <div class="mt-2">
-                            🏫 <field name="class_id"/>
-                        </div>
-
-                        <div>
-                            👨‍🏫 <field name="teacher_id"/>
-                        </div>
-
-                        <div>
-                            📅 <field name="day"/>
-                        </div>
-
-                        <div>
-                            🕗
-                            <field name="start_time"/>
-                            -
-                            <field name="end_time"/>
-                        </div>
-
-                    </div>
-                </t>
-            </templates>
-        </kanban>
-    </field>
-</record>
-
 </odoo>

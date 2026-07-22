@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Dashboard Form -->
+    <record id="view_school_dashboard_form" model="ir.ui.view">
+        <field name="name">school.dashboard.form</field>
+        <field name="model">school.dashboard</field>
+        <field name="arch" type="xml">
+
+            <form string="School Dashboard" create="false" edit="false" delete="false">
+
+                <sheet class="o_school_dashboard">
+
+                    <!-- Header -->
+                    <div class="dashboard-header">
+                        <div class="dashboard-header-text">
+                            <span class="eyebrow">Overview</span>
+                            <h1>School Management Dashboard</h1>
+                            <p>Monitor students, teachers, classes, academic activities, and school finances at a glance.</p>
+                        </div>
+
+                        <div class="dashboard-info">
+                            <div class="dashboard-info-item">
+                                <span class="dashboard-info-label">Date</span>
+                                <field name="today" readonly="1"/>
+                            </div>
+                            <div class="dashboard-info-divider"/>
+                            <div class="dashboard-info-item">
+                                <span class="dashboard-info-label">User</span>
+                                <field name="current_user" readonly="1"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="dashboard-kpi">
+                        <div class="dashboard-grid">
+
+                            <!-- Students -->
+                            <div class="dashboard-card student">
+                                <div class="card-top">
+                                    <div class="card-icon"><i class="fa fa-graduation-cap"/></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="title">Total Students</div>
+                                    <div class="value"><field name="total_students" readonly="1"/></div>
+                                </div>
+                                <button name="action_view_students" type="object"
+                                        string="View details" class="btn dashboard-link"/>
+                            </div>
+
+                            <!-- Teachers -->
+                            <div class="dashboard-card teacher">
+                                <div class="card-top">
+                                    <div class="card-icon"><i class="fa fa-user"/></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="title">Total Teachers</div>
+                                    <div class="value"><field name="total_teachers" readonly="1"/></div>
+                                </div>
+                                <button name="action_view_teachers" type="object"
+                                        string="View details" class="btn dashboard-link"/>
+                            </div>
+
+                            <!-- Subjects -->
+                            <div class="dashboard-card subject">
+                                <div class="card-top">
+                                    <div class="card-icon"><i class="fa fa-book"/></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="title">Total Subjects</div>
+                                    <div class="value"><field name="total_subjects" readonly="1"/></div>
+                                </div>
+                                <button name="action_view_subjects" type="object"
+                                        string="View details" class="btn dashboard-link"/>
+                            </div>
+
+                            <!-- Classes -->
+                            <div class="dashboard-card classes">
+                                <div class="card-top">
+                                    <div class="card-icon"><i class="fa fa-users"/></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="title">Total Classes</div>
+                                    <div class="value"><field name="total_classes" readonly="1"/></div>
+                                </div>
+                                <button name="action_view_classes" type="object"
+                                        string="View details" class="btn dashboard-link"/>
+                            </div>
+
+                            <!-- Revenue -->
+                            <div class="dashboard-card fee">
+                                <div class="card-top">
+                                    <div class="card-icon"><i class="fa fa-money"/></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="title">Total Fees</div>
+                                    <div class="value"><field name="total_fees" readonly="1"/></div>
+                                </div>
+                                <button name="action_view_fees" type="object"
+                                        string="View details" class="btn dashboard-link"/>
+                            </div>
+
+                            <!-- Unpaid -->
+                            <div class="dashboard-card unpaid">
+                                <div class="card-top">
+                                    <div class="card-icon"><i class="fa fa-exclamation-triangle"/></div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="title">Unpaid Fees</div>
+                                    <div class="value"><field name="unpaid_fees" readonly="1"/></div>
+                                </div>
+                                <button name="action_view_unpaid_fees" type="object"
+                                        string="View details" class="btn dashboard-link"/>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Statistics Row -->
+                    <div class="dashboard-row">
+
+                        <div class="dashboard-panel">
+                            <div class="panel-header">
+                                <h2>Revenue Summary</h2>
+                                <span class="panel-tag">Finance</span>
+                            </div>
+
+                            <div class="summary-item">
+                                <span class="summary-label">Total Revenue</span>
+                                <strong class="text-success"><field name="total_fees"/></strong>
+                            </div>
+
+                            <div class="summary-item">
+                                <span class="summary-label">Pending Fees</span>
+                                <strong class="text-danger"><field name="unpaid_fees"/></strong>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-panel">
+                            <div class="panel-header">
+                                <h2>Student Gender Statistics</h2>
+                                <span class="panel-tag">Students</span>
+                            </div>
+
+                            <table class="gender-table">
+                                <tr>
+                                    <td><span class="gender-dot male"/> Male Students</td>
+                                    <td class="value-cell"><field name="male_students"/></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="gender-dot female"/> Female Students</td>
+                                    <td class="value-cell"><field name="female_students"/></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <!-- Recent Data -->
+                    <div class="dashboard-row">
+                        <div class="dashboard-panel dashboard-panel-action">
+                            <div class="panel-action-text">
+                                <h2>Recent Students</h2>
+                                <p>See the latest students who joined the school.</p>
+                            </div>
+                            <button name="action_recent_students" type="object"
+                                    string="View recent students" class="btn btn-primary"/>
+                        </div>
+                    </div>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+    <!-- Default Dashboard Record -->
+    <record id="school_dashboard_default" model="school.dashboard">
+        <field name="name">Dashboard</field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_school_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">school.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_school_dashboard_form"/>
+        <field name="res_id" ref="school_dashboard_default"/>
+    </record>
+
+</odoo>

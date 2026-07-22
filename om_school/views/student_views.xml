@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Tree View -->
-    <record id="view_student_tree" model="ir.ui.view">
-        <field name="name">school.student.tree</field>
+    <!-- List View -->
+    <record id="view_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
         <field name="model">school.student</field>
         <field name="arch" type="xml">
-            <tree>
+            <list string="Students" decoration-muted="not phone and not email">
                 <field name="name"/>
-                <field name="age"/>
-                <field name="gender"/>
+                <field name="age" widget="integer"/>
+                <field name="gender" widget="badge"
+                       decoration-info="gender == 'male'"
+                       decoration-danger="gender == 'female'"/>
+                <field name="major_id"/>
                 <field name="class_id"/>
-            </tree>
+
+                <field name="phone" widget="phone"/>
+                <field name="email" widget="email"/>
+            </list>
         </field>
     </record>
 
@@ -20,25 +26,146 @@
         <field name="name">school.student.form</field>
         <field name="model">school.student</field>
         <field name="arch" type="xml">
-            <form>
+            <form string="Student">
                 <sheet>
-                    <group>
-                        <field name="name"/>
-                        <field name="age"/>
-                        <field name="gender"/>
 
-                        <field name="class_id"/>
-                    </group>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Student Name"/>
+                        </h1>
+                    </div>
+                    <group string="Student Information">
+
+                            <field name="partner_id"/>
+
+                            <field name="date_of_birth"/>
+
+                            <field name="age" readonly="1"/>
+
+                            <field name="gender"/>
+
+
+                            <field name="class_id"/>
+                            <field name="major_id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+</group>
                 </sheet>
             </form>
         </field>
     </record>
 
+    <!-- Kanban View -->
+    <record id="view_student_kanban" model="ir.ui.view">
+        <field name="name">school.student.kanban</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <kanban class="o_student_kanban">
+
+                <field name="name"/>
+                <field name="date_of_birth"/>
+                <field name="age" readonly="1"/>
+                <field name="gender"/>
+                <field name="class_id"/>
+                <field name="phone"/>
+                <field name="email"/>
+
+                <templates>
+                    <t t-name="card">
+                        <div t-attf-class="oe_kanban_global_click student-card gender-#{record.gender.raw_value}">
+
+                            <div class="student-card-header">
+                                <div class="student-avatar">
+                                    <t t-esc="record.name.value ? record.name.value.charAt(0) : '?'"/>
+                                </div>
+                                <div class="student-header-text">
+                                    <strong class="student-name">
+                                        <field name="name"/>
+                                    </strong>
+                                    <span class="student-class">
+                                        <field name="class_id"/>
+                                    </span>
+                                </div>
+                                <span class="student-gender-badge">
+                                    <field name="gender"/>
+                                </span>
+                            </div>
+
+                            <div class="student-card-body">
+                                <div class="student-row">
+                                    <i class="fa fa-birthday-cake"/>
+                                    <span>Age <field name="age"/></span>
+                                </div>
+                                <div class="student-row">
+                                    <i class="fa fa-phone"/>
+                                    <field name="phone"/>
+                                </div>
+                                <div class="student-row">
+                                    <i class="fa fa-envelope-o"/>
+                                    <field name="email"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Search View -->
+<record id="view_student_search" model="ir.ui.view">
+    <field name="name">school.student.search</field>
+    <field name="model">school.student</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="class_id"/>
+            <field name="gender"/>
+
+            <filter string="Male"
+                    name="male"
+                    domain="[('gender','=','male')]"/>
+
+            <filter string="Female"
+                    name="female"
+                    domain="[('gender','=','female')]"/>
+        </search>
+    </field>
+</record>
+
     <!-- Window Action -->
     <record id="action_school_students" model="ir.actions.act_window">
         <field name="name">Students</field>
         <field name="res_model">school.student</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_student_search"/>
+
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No students found. Create your first student record!
+            </p>
+        </field>
     </record>
+
+    <!-- Pivot View -->
+<record id="view_school_student_pivot" model="ir.ui.view">
+    <field name="name">school.student.pivot</field>
+    <field name="model">school.student</field>
+    <field name="arch" type="xml">
+        <pivot string="Student Analysis">
+
+             <field name="class_id" type="row"/>
+
+            <field name="major_id" type="col"/>
+             <field name="gender" type="col"/>
+
+
+
+
+        </pivot>
+    </field>
+</record>
 
 </odoo>

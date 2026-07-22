@@ -12,14 +12,13 @@ class SchoolClass(models.Model):
         required=True
     )
 
-    grade = fields.Selection([
-        ('7', 'Grade 7'),
-        ('8', 'Grade 8'),
-        ('9', 'Grade 9'),
-        ('10', 'Grade 10'),
-        ('11', 'Grade 11'),
-        ('12', 'Grade 12'),
-    ], string="Grade", required=True)
+    bachelor = fields.Selection([
+        ('1', 'year 1'),
+        ('2', 'year 2'),
+        ('3', 'year 3'),
+        ('4', 'year 4'),
+        ('5', 'year 5'),
+    ], string="Bachelor", required=True)
 
     room = fields.Char(
         string="Room"
@@ -44,12 +43,14 @@ class SchoolClass(models.Model):
 
     student_count = fields.Integer(
         string="Students",
-        compute="_compute_student_count"
+        compute="_compute_student_count",
+        store=True,
     )
 
     available_seats = fields.Integer(
         string="Available Seats",
-        compute="_compute_available_seats"
+        compute="_compute_available_seats",
+        store=True,
     )
 
     @api.depends("student_ids")
